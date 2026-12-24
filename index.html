@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141640">
+  <meta name="description" content="Défi ou devinette du soir : un petit jeu tendre à faire chaque soir avec les enfants. Un défi, une devinette, des étoiles à gagner.">
+  <title>Les jeux du soir de Julu · Défi, devinette et bêtises des lutins</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sky-glow sky-glow-one"></div>
+    <div class="sky-glow sky-glow-two"></div>
+    <div class="stars stars-small"></div>
+    <div class="stars stars-big"></div>
+    <div class="shooting-star"></div>
+  </div>
+
+  <!-- Petites icônes dessinées dans la page : aucune image externe. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-dice" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/>
+      <circle cx="8.4" cy="8.4" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="15.6" cy="8.4" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="8.4" cy="15.6" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="15.6" cy="15.6" r="1.2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2c.6 5.4 3.2 8.3 9 10-5.8 1.7-8.4 4.6-9 10-.6-5.4-3.2-8.3-9-10 5.8-1.7 8.4-4.6 9-10z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13.3 2.4L4.7 13.3h5.9l-1 8.3 8.7-11.1h-6l1-8.1z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.2 9.1a2.9 2.9 0 1 1 4.9 2.2c-.9.7-2.1 1.4-2.1 2.8"/>
+      <circle cx="12" cy="17.3" r="1.05" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.6l4.4 4.2L19 7.2"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4.4h6V7M6.6 7l.9 12.4h9L17.4 7M10 11v5M14 11v5"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.4V12l3 1.9"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.6 12s3.5-6.2 9.4-6.2 9.4 6.2 9.4 6.2-3.5 6.2-9.4 6.2S2.6 12 2.6 12z"/>
+      <circle cx="12" cy="12" r="2.7"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8.4" r="3.2"/>
+      <path d="M3.4 19c.5-3.2 2.5-4.8 5.6-4.8s5.1 1.6 5.6 4.8"/>
+      <circle cx="17.2" cy="9.4" r="2.4"/>
+      <path d="M16.2 14.6c2.4.1 4 1.4 4.5 3.9"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4.5 5.5c2.8-.8 5.2-.4 7.5 1.2 2.3-1.6 4.7-2 7.5-1.2v13c-2.8-.8-5.2-.4-7.5 1.2-2.3-1.6-4.7-2-7.5-1.2v-13z"/>
+      <path d="M12 6.7v13"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24">
+      <path d="M4.2 12a7.9 7.9 0 1 0 2.6-5.9"/>
+      <path d="M4 4.4V9h4.6"/>
+      <path d="M12 8v4.4l3 1.8"/>
+    </symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="M4 8.5l4 3.2L12 5.4l4 6.3 4-3.2-1.8 9.5H5.8L4 8.5z"/>
+      <path d="M6 21h12"/>
+    </symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24">
+      <path d="M12 3l5.2 7.2h-3.1L19 17.5h-5v3.5h-4v-3.5H5l4.9-7.3H6.8L12 3z"/>
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <circle cx="7" cy="9" r="1.6"/>
+      <circle cx="11" cy="6.4" r="1.6"/>
+      <circle cx="15.4" cy="7.4" r="1.6"/>
+      <circle cx="18.6" cy="11" r="1.5"/>
+      <path d="M8 16c0-2.3 2-4 4.5-4S17 13.7 17 16c0 2-1.6 3-3 2.4-1.2-.5-1.8-.5-3 0-1.4.6-3-.4-3-2.4z"/>
+    </symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24">
+      <path d="M20 4l-9 9M20 4l-1.2 4.4-7.8 7.8M5.4 12.6l6 6M8.4 15.6L4 20"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14H5z"/>
+      <path d="M5 19l7-7"/>
+    </symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24">
+      <path d="M12 7c-1.6-1.6-5-1.2-5.6 2.2-.6 3.3 1.5 8.8 4.2 8.8.7 0 1-.4 1.4-.4s.7.4 1.4.4c2.7 0 4.8-5.5 4.2-8.8C17 5.8 13.6 5.4 12 7z"/>
+      <path d="M12 7c0-2 1-3.4 3-4"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M4 11l8-6.5 8 6.5M6 9.8V20h12V9.8M10 20v-5h4v5"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.6c0 5-7 9.4-7 9.4z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M19 12H5M11 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2.4"/>
+      <path d="M15.5 8.5V6.9a2.4 2.4 0 0 0-2.4-2.4H6.9a2.4 2.4 0 0 0-2.4 2.4v6.2a2.4 2.4 0 0 0 2.4 2.4h1.6"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5.5" r="2.5"/>
+      <circle cx="6" cy="12" r="2.5"/>
+      <circle cx="18" cy="18.5" r="2.5"/>
+      <path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M4.5 9h9.2a5.3 5.3 0 1 1 0 10.6H9"/>
+      <path d="M8 4.5L3.5 9 8 13.5"/>
+    </symbol>
+  </svg>
+
+  <main class="app">
+    <!-- ==================== Accueil : les deux jeux ==================== -->
+    <section id="viewHome" class="view view-home" aria-labelledby="homeTitle">
+      <header class="hero home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+            Les jeux du soir de Julu
+          </p>
+          <h1 id="homeTitle">Les jeux <em>du soir</em></h1>
+          <p class="hero-sub">Deux petits rituels pour la famille. Choisis celui de ce soir.</p>
+        </div>
+        <div class="moon-scene" aria-hidden="true">
+          <span class="moon-star moon-star-one"></span>
+          <span class="moon-star moon-star-two"></span>
+          <span class="moon-star moon-star-three"></span>
+          <span class="moon"></span>
+        </div>
+      </header>
+
+      <button class="home-game home-game-defi" type="button" data-action="open-view" data-view="defi">
+        <span class="home-game-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-sparkle"></use></svg>
+        </span>
+        <span class="home-game-text">
+          <strong>Défi et devinette</strong>
+          <small>Un défi ou une devinette au hasard, les étoiles, le tournoi de la semaine, les thèmes et les devinettes des petits.</small>
+        </span>
+        <span class="home-game-go">Ouvrir <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+      </button>
+
+      <button class="home-game home-game-lutins" type="button" data-action="open-view" data-view="lutins">
+        <span class="home-game-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-tree"></use></svg>
+        </span>
+        <span class="home-game-text">
+          <strong>Bêtises des lutins</strong>
+          <small>La bêtise du matin ou du soir, 135 idées, le matériel à préparer, le filtre par âge et « Je suis coincé ».</small>
+        </span>
+        <span class="home-game-go">Ouvrir <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+      </button>
+
+      <p class="home-note">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-heart"></use></svg>
+        Tout reste dans ce téléphone. Les deux jeux gardent leurs étoiles, leurs points et leurs bêtises.
+      </p>
+    </section>
+
+    <!-- ==================== Jeu 1 : défi et devinette ==================== -->
+    <section id="viewDefi" class="view" hidden aria-label="Défi et devinette du soir">
+      <div class="topbar">
+        <button class="back-btn" type="button" data-action="back-home">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-back"></use></svg>
+          Accueil
+        </button>
+        <span class="topbar-title">Défi et devinette</span>
+      </div>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+          Le rituel du soir de Julu
+        </p>
+        <h1>Défi ou devinette <em>du soir</em></h1>
+        <p class="hero-sub">Un petit moment complice à partager avec les enfants, juste avant de fermer les yeux.</p>
+      </div>
+      <div class="moon-scene" aria-hidden="true">
+        <span class="moon-star moon-star-one"></span>
+        <span class="moon-star moon-star-two"></span>
+        <span class="moon-star moon-star-three"></span>
+        <span class="moon"></span>
+      </div>
+    </header>
+
+    <section class="kids" aria-labelledby="kidsTitle">
+      <div class="section-head">
+        <h2 id="kidsTitle">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-users"></use></svg>
+          Ce soir, c’est…
+        </h2>
+        <button class="text-btn" type="button" data-action="open-kids">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+          Ajouter / gérer
+        </button>
+      </div>
+      <div id="kidsRow" class="kids-row"></div>
+    </section>
+
+    <section class="draw-area" aria-label="Le tirage du soir">
+      <article id="resultCard" class="result-card" aria-live="polite"></article>
+
+      <button id="drawBtn" class="draw-btn" type="button" data-action="draw" data-mode="surprise">
+        <span class="draw-btn-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-dice"></use></svg>
+        </span>
+        <span class="draw-btn-label">
+          <strong>Tirer ce soir</strong>
+          <small id="drawBtnHint">Un défi ou une devinette, au hasard</small>
+        </span>
+        <svg class="icon draw-btn-arrow" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+      </button>
+
+      <p class="picker-label">Ou choisis ta catégorie</p>
+      <div class="picker" role="group" aria-label="Choisir une catégorie de tirage">
+        <button class="pick-btn" type="button" data-action="draw" data-mode="defi" aria-pressed="false">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-bolt"></use></svg>
+          Défi
+        </button>
+        <button class="pick-btn" type="button" data-action="draw" data-mode="devinette" aria-pressed="false">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-question"></use></svg>
+          Devinette
+        </button>
+        <button class="pick-btn" type="button" data-action="draw" data-mode="surprise" aria-pressed="false">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+          Surprise
+        </button>
+      </div>
+
+      <p class="picker-label">Thème des devinettes</p>
+      <div id="themePicker" class="theme-picker" role="group" aria-label="Filtrer les devinettes par thème"></div>
+
+      <p class="picker-label">Devinettes des petits</p>
+      <div id="agePicker" class="theme-picker" role="group" aria-label="Filtrer les devinettes par âge"></div>
+
+      <button class="carnet-btn" type="button" data-action="open-carnet">
+        <span class="carnet-btn-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-book"></use></svg>
+        </span>
+        <span class="carnet-btn-label">
+          <strong>Mon carnet</strong>
+          <small>Ajouter ou supprimer nos propres défis et devinettes</small>
+        </span>
+        <svg class="icon carnet-btn-arrow" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </button>
+    </section>
+
+    <section class="panel stars-panel" aria-labelledby="starsTitle">
+      <div class="section-head">
+        <h2 id="starsTitle">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-star"></use></svg>
+          Le tableau des étoiles
+        </h2>
+        <span class="head-note">Touche un prénom</span>
+      </div>
+      <div id="starsList" class="stars-list"></div>
+    </section>
+
+    <section class="panel team-panel" aria-labelledby="teamTitle">
+      <div class="section-head">
+        <h2 id="teamTitle">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-users"></use></svg>
+          Le match parents contre enfants
+        </h2>
+        <span class="head-note">Mode équipe</span>
+      </div>
+      <div id="teamBoard"></div>
+    </section>
+
+    <section class="panel tournament-panel" aria-labelledby="tournamentTitle">
+      <div class="section-head">
+        <h2 id="tournamentTitle">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-crown"></use></svg>
+          Le tournoi de la semaine
+        </h2>
+        <span id="tournamentCountdown" class="head-note"></span>
+      </div>
+      <p id="tournamentWeek" class="tournament-week"></p>
+      <div id="tournamentChampion"></div>
+      <ol id="tournamentList" class="tournament-list"></ol>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="historyTitle">
+      <div class="section-head">
+        <h2 id="historyTitle">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-history"></use></svg>
+          Les derniers tirages
+        </h2>
+        <span id="historyCount" class="head-note"></span>
+      </div>
+      <ol id="historyList" class="history-list"></ol>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-sparkle" aria-hidden="true">
+        <svg class="icon icon-sm"><use href="#i-sparkle"></use></svg>
+      </span>
+      <p>Fait avec amour pour les soirées de Julu et des enfants.</p>
+      <p class="footer-note">Tout reste dans ce navigateur : les prénoms, les étoiles, le tournoi et l’historique.</p>
+    </footer>
+    </section>
+
+    <!-- ==================== Jeu 2 : bêtises des lutins ==================== -->
+    <section id="viewLutins" class="view" hidden aria-label="Bêtises des lutins">
+      <div class="topbar">
+        <button class="back-btn" type="button" data-action="back-home">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-back"></use></svg>
+          Accueil
+        </button>
+        <span class="topbar-title">Bêtises des lutins</span>
+      </div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-tree"></use></svg>
+            Le chatouilleur de lutins
+          </p>
+          <h1>Bêtises <em>des lutins</em></h1>
+          <p class="hero-sub">Une petite farce à préparer en secret, pour le matin ou pour le soir.</p>
+        </div>
+        <div class="moon-scene" aria-hidden="true">
+          <span class="moon-star moon-star-one"></span>
+          <span class="moon-star moon-star-two"></span>
+          <span class="moon-star moon-star-three"></span>
+          <span class="moon"></span>
+        </div>
+      </header>
+
+      <section class="panel lu-moment" aria-label="La bêtise du moment">
+        <div class="lu-moment-row" role="group" aria-label="Choisir le moment de la journée">
+          <button id="luMatinBtn" class="lu-moment-btn" type="button" data-action="lu-moment" data-moment="matin" aria-pressed="false">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-sun"></use></svg>
+            Le matin
+          </button>
+          <button id="luSoirBtn" class="lu-moment-btn" type="button" data-action="lu-moment" data-moment="soir" aria-pressed="false">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-moon"></use></svg>
+            Le soir
+          </button>
+        </div>
+        <article id="luResult" class="lu-result" aria-live="polite"></article>
+      </section>
+
+      <section class="panel lu-draw-area" aria-label="Tirer une bêtise">
+        <p class="picker-label">Catégorie</p>
+        <div id="luCats" class="theme-picker" role="group" aria-label="Choisir une catégorie de bêtise"></div>
+        <p class="picker-label">Âge des enfants</p>
+        <div id="luAges" class="theme-picker" role="group" aria-label="Filtrer les bêtises par âge"></div>
+
+        <button id="luTirer" class="draw-btn lu-draw-btn" type="button" data-action="lu-tirer">
+          <span class="draw-btn-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-dice"></use></svg>
+          </span>
+          <span class="draw-btn-label">
+            <strong>Tirer une autre bêtise</strong>
+            <small id="luTirerHint">Au hasard, sans doublon</small>
+          </span>
+          <svg class="icon draw-btn-arrow" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+        </button>
+
+        <button id="luCoinceBtn" class="carnet-btn lu-coince-btn" type="button" data-action="lu-coince" aria-expanded="false" aria-controls="luCoince">
+          <span class="carnet-btn-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-bolt"></use></svg>
+          </span>
+          <span class="carnet-btn-label">
+            <strong>Je suis coincé</strong>
+            <small>10 idées d’un coup, toutes différentes</small>
+          </span>
+          <svg class="icon carnet-btn-arrow" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+
+        <div id="luCoince" class="lu-coince" hidden>
+          <p class="picker-label" id="luCoinceTitre">10 idées</p>
+          <p class="lu-coince-aide">Touche une idée : elle s’affiche en haut et entre dans l’historique.</p>
+          <ol id="luCoinceList" class="lu-coince-list"></ol>
+          <div class="lu-coince-actions">
+            <button class="btn-soft" type="button" data-action="lu-coince-autres">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-undo"></use></svg>
+              D’autres idées
+            </button>
+            <button class="btn-soft" type="button" data-action="lu-coince-fermer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"></use></svg>
+              Fermer
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel lu-demain-panel" aria-labelledby="luDemainTitre">
+        <div class="section-head">
+          <h2 id="luDemainTitre">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-moon"></use></svg>
+            La bêtise de demain
+          </h2>
+          <span class="head-note">À préparer</span>
+        </div>
+        <div id="luDemain"></div>
+      </section>
+
+      <section class="panel lu-faites-panel" aria-labelledby="luFaitesTitre">
+        <div class="section-head">
+          <h2 id="luFaitesTitre">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>
+            Bêtises déjà faites
+          </h2>
+          <span id="luFaitesCount" class="head-note"></span>
+        </div>
+        <p class="lu-aide">Une bêtise marquée « faite » ne ressort plus au tirage. Tu peux la réafficher à tout moment.</p>
+        <div id="luFaitesList" class="lu-faites-list"></div>
+        <button id="luResetFaites" class="carnet-btn lu-reset-btn" type="button" data-action="lu-reset-faites">
+          <span class="carnet-btn-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-undo"></use></svg>
+          </span>
+          <span class="carnet-btn-label">
+            <strong>Réafficher toutes les bêtises</strong>
+            <small>Efface les marques « faite » et remet tout dans le tirage</small>
+          </span>
+        </button>
+      </section>
+
+      <section class="panel lu-custom-panel" aria-labelledby="luCustomTitre">
+        <div class="section-head">
+          <h2 id="luCustomTitre">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+            Mes bêtises
+          </h2>
+          <span id="luPersoCount" class="head-note"></span>
+        </div>
+        <form id="luForm" class="lu-form" novalidate>
+          <div class="field">
+            <label for="luNewTexte">Ta bêtise (elle commence par « Les lutins ont… »)</label>
+            <textarea id="luNewTexte" name="luNewTexte" rows="3" maxlength="180" placeholder="Ex. : Les lutins ont caché un dé dans les chaussons." required></textarea>
+          </div>
+          <div class="lu-form-row">
+            <div class="field">
+              <label for="luNewCat">Catégorie</label>
+              <select id="luNewCat">
+                <option value="rigolote">Rigolote</option>
+                <option value="petite" selected>Petite</option>
+                <option value="grosse">Grosse</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="luNewAge">Âge</label>
+              <select id="luNewAge">
+                <option value="tous" selected>Tous les âges</option>
+                <option value="petits">Petits (3-5 ans)</option>
+                <option value="moyens">Moyens (6-8 ans)</option>
+                <option value="grands">Grands (9 ans et +)</option>
+              </select>
+            </div>
+          </div>
+          <p id="luMsgAjout" class="form-error" role="status" hidden></p>
+          <button class="btn-primary btn-wide" type="submit">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+            Ajouter à mes bêtises
+          </button>
+        </form>
+
+        <div class="lu-io">
+          <button class="btn-soft" type="button" data-action="lu-exporter">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"></use></svg>
+            Exporter
+          </button>
+          <button class="btn-soft" type="button" data-action="lu-importer">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-share"></use></svg>
+            Importer
+          </button>
+          <input type="file" id="luFichierImport" accept=".json,.txt,application/json,text/plain" hidden>
+        </div>
+        <p id="luMsgImport" class="lu-aide" role="status"></p>
+        <div id="luPersoList" class="lu-perso-list"></div>
+      </section>
+
+      <section class="panel lu-histo-panel" aria-labelledby="luHistoTitre">
+        <div class="section-head">
+          <h2 id="luHistoTitre">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-history"></use></svg>
+            Les dernières bêtises
+          </h2>
+          <span id="luHistoCount" class="head-note"></span>
+        </div>
+        <ol id="luHisto" class="lu-histo"></ol>
+        <button id="luViderHisto" class="btn-soft lu-vider" type="button" data-action="lu-vider-histo">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg>
+          Vider l’historique
+        </button>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-sparkle" aria-hidden="true">
+          <svg class="icon icon-sm"><use href="#i-tree"></use></svg>
+        </span>
+        <p>Fait avec amour pour les lutins de Julu et des enfants.</p>
+        <p class="footer-note">Tes bêtises ajoutées, les bêtises faites et l’historique restent dans ce navigateur.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Fenêtre : les enfants -->
+  <dialog id="kidsDialog" class="sheet" aria-labelledby="kidsDialogTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow eyebrow-ink">Le tableau des étoiles</p>
+          <h2 id="kidsDialogTitle">Les enfants</h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-dialog" data-dialog="kidsDialog" aria-label="Fermer la fenêtre des enfants">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="sheet-sub">Ajoute un prénom pour chaque enfant. Chacun garde son compteur de défis et de devinettes.</p>
+
+      <div id="kidsDialogList" class="manage-list"></div>
+
+      <form id="kidForm" class="add-form" novalidate>
+        <label for="kidName">Prénom de l’enfant</label>
+        <div class="inline-form">
+          <input id="kidName" name="kidName" type="text" maxlength="18" placeholder="Ex. : Léa" autocomplete="off" autocapitalize="words" enterkeyhint="done" required>
+          <button class="btn-primary" type="submit">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+            Ajouter
+          </button>
+        </div>
+        <p id="kidError" class="form-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre : mon carnet -->
+  <dialog id="carnetDialog" class="sheet" aria-labelledby="carnetDialogTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow eyebrow-ink">Nos idées maison</p>
+          <h2 id="carnetDialogTitle">Mon carnet</h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-dialog" data-dialog="carnetDialog" aria-label="Fermer la fenêtre du carnet">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="sheet-sub">Invente tes propres défis et devinettes. Ils rejoindront le tirage du soir et tes enfants pourront les découvrir au hasard. Choisis un thème pour ranger tes devinettes.</p>
+
+      <form id="customForm" class="custom-form" novalidate>
+        <fieldset class="type-toggle">
+          <legend>Type de création</legend>
+          <label>
+            <input type="radio" name="customType" value="defi" checked>
+            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bolt"></use></svg> Défi</span>
+          </label>
+          <label>
+            <input type="radio" name="customType" value="devinette">
+            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-question"></use></svg> Devinette</span>
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label id="customTextLabel" for="customText">Ton défi</label>
+          <textarea id="customText" name="customText" rows="3" maxlength="260" placeholder="Ex. : Imite un dinosaure qui découvre la neige." required></textarea>
+        </div>
+
+        <div class="field" id="answerField" hidden>
+          <label for="customAnswer">La réponse de ta devinette</label>
+          <input id="customAnswer" name="customAnswer" type="text" maxlength="120" placeholder="Ex. : Le yéti" autocomplete="off">
+        </div>
+
+        <div class="field" id="customThemeField" hidden>
+          <label for="customTheme">Le thème de ta devinette</label>
+          <select id="customTheme" name="customTheme"></select>
+        </div>
+
+        <p id="customError" class="form-error" role="alert" hidden></p>
+
+        <button class="btn-primary btn-wide" type="submit">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+          Ajouter à mon carnet
+        </button>
+      </form>
+
+      <div class="custom-list-head">
+        <h3>Mes créations</h3>
+        <span id="customCount" class="head-note"></span>
+      </div>
+      <div id="customList" class="manage-list custom-list"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="lutins-data.js"></script>
+  <script src="lutins.js"></script>
+</body>
+</html>

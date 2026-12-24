@@ -1,0 +1,18 @@
+{
+  "name": "Les jeux du soir de Julu",
+  "short_name": "Jeux du soir",
+  "description": "Défi et devinette du soir, et bêtises des lutins, réunis dans une seule appli.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101235",
+  "theme_color": "#141640",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
