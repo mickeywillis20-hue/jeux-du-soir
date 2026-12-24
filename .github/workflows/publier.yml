@@ -8,30 +8,38 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   publier:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Recuperer le depot
         uses: actions/checkout@v4
       - name: Telecharger l'appli
         run: |
           set -e
+          mkdir -p site
           BASE="https://defi-ou-devinette-du-soir-julu-6u3i82-preview.freebuff.site"
           for f in index.html styles.css app.js lutins-data.js lutins.js icon.svg manifest.webmanifest; do
-            curl -fsSL -m 40 "$BASE/$f" -o "$f"
+            curl -fsSL -m 40 "$BASE/$f" -o "site/$f"
           done
-          ls -la
-      - name: Enregistrer les fichiers
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html styles.css app.js lutins-data.js lutins.js icon.svg manifest.webmanifest
-          if git diff --cached --quiet; then
-            echo "Rien de nouveau a enregistrer."
-          else
-            git commit -m "Publier les jeux du soir"
-            git push
-          fi
+          ls -la site
+      - name: Preparer Pages
+        uses: actions/configure-pages@v5
+      - name: Envoyer le site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publier
+        id: deployment
+        uses: actions/deploy-pages@v4
