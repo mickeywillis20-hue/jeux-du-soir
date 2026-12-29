@@ -7,7 +7,8 @@
   <meta name="description" content="Défi ou devinette du soir : un petit jeu tendre à faire chaque soir avec les enfants. Un défi, une devinette, des étoiles à gagner.">
   <title>Les jeux du soir de Julu · Défi, devinette et bêtises des lutins</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -621,5 +622,13 @@
   <script src="app.js"></script>
   <script src="lutins-data.js"></script>
   <script src="lutins.js"></script>
+  <script src="sauvegarde-drive.js" data-app="jeux-du-soir" data-nom="Jeux du soir" data-cles="defi-devinette-du-soir-,lutins_" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
