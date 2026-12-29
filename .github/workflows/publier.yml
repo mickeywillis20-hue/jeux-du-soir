@@ -25,14 +25,11 @@ jobs:
     steps:
       - name: Recuperer le depot
         uses: actions/checkout@v4
-      - name: Telecharger l'appli
+      - name: Preparer le site
         run: |
           set -e
           mkdir -p site
-          BASE="https://defi-ou-devinette-du-soir-julu-6u3i82-preview.freebuff.site"
-          for f in index.html styles.css app.js lutins-data.js lutins.js icon.svg manifest.webmanifest; do
-            curl -fsSL -m 40 "$BASE/$f" -o "site/$f"
-          done
+          cp -r index.html styles.css app.js lutins-data.js lutins.js icon.svg manifest.webmanifest sw.js sauvegarde-drive.js icons site/
           ls -la site
       - name: Preparer Pages
         uses: actions/configure-pages@v5
