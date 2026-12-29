@@ -1,5 +1,5 @@
 // Service worker des jeux du soir de Julu : garde la page hors ligne.
-const CACHE_NAME = "julu-jeux-soir-v1";
+const CACHE_NAME = "julu-jeux-soir-v2";
 
 const ASSETS = [
   "./",
